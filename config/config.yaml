@@ -1,0 +1,63 @@
+bedrock:
+  region: us-east-1
+  model_primary: anthropic.claude-sonnet-4-20250514
+  model_fast: anthropic.claude-haiku-4-20250901
+  batch_size: 120
+  max_parallel_batches: 4
+  temperature: 0.1
+
+classification:
+  confidence_threshold: 0.7
+  junk_threshold: 0.8
+  importance_attention_threshold: 4
+  use_body_preview: false
+  body_preview_length: 500
+
+gmail:
+  label_prefix: "AI/"
+  default_scan_limit: 200
+  inactive_sender_days: 90
+  scopes:
+    - "https://www.googleapis.com/auth/gmail.readonly"
+    - "https://www.googleapis.com/auth/gmail.labels"
+    - "https://www.googleapis.com/auth/gmail.modify"
+
+categories:
+  - name: Finance
+    description: "Bank statements, invoices, payments, tax docs, receipts"
+    label: "AI/Finance"
+  - name: Work
+    description: "Work domain emails, project updates, meeting invites, Jira/Slack notifications"
+    label: "AI/Work"
+  - name: Newsletters
+    description: "Subscribed content, digests, weekly roundups, RSS-style emails"
+    label: "AI/Newsletters"
+  - name: Shopping
+    description: "Order confirmations, shipping/delivery updates, purchase receipts"
+    label: "AI/Shopping"
+  - name: Notifications
+    description: "App alerts, 2FA/OTP codes, service notices, password resets"
+    label: "AI/Notifications"
+  - name: Social
+    description: "Social media notifications, friend requests, event invites, community updates"
+    label: "AI/Social"
+  - name: Travel
+    description: "Flight confirmations, hotel bookings, itineraries, travel alerts"
+    label: "AI/Travel"
+  - name: Promotions
+    description: "Marketing emails, sales offers, coupons, unsolicited commercial"
+    label: "AI/Promotions"
+  - name: Personal
+    description: "From known contacts, personal conversations, family/friends"
+    label: "AI/Personal"
+  - name: Urgent
+    description: "Time-sensitive, deadline mentions, requires immediate action"
+    label: "AI/Urgent"
+
+safety:
+  require_confirmation: always
+  delete_to_trash: true
+  log_all_actions: true
+  protected_labels:
+    - STARRED
+    - IMPORTANT

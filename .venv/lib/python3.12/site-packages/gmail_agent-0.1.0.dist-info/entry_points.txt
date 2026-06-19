@@ -1,0 +1,2 @@
+[console_scripts]
+gmail-agent = gmail_agent.cli:app

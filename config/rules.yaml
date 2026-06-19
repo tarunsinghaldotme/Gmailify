@@ -1,0 +1,37 @@
+vip_contacts:
+  - "boss@company.com"
+  # Add your important contacts here
+  # Supports wildcards: "*@importantclient.com"
+
+rules:
+  - id: r_default_001
+    name: "Protect financial emails"
+    condition: |
+      Email is from a bank, credit card company, payment processor,
+      tax authority, or insurance company. Also matches if the email
+      contains an invoice, receipt, or payment confirmation.
+    action:
+      never_delete: true
+      label: "AI/Finance"
+    priority: 1
+    enabled: true
+
+  - id: r_default_002
+    name: "Flag expired OTP/2FA codes"
+    condition: |
+      Email contains a one-time password, verification code, 2FA code,
+      or login confirmation that is more than 24 hours old.
+    action:
+      junk_score_override: 0.95
+    priority: 5
+    enabled: true
+
+  - id: r_default_003
+    name: "Flag delivered packages"
+    condition: |
+      Shipping notification where the package has already been delivered,
+      or a delivery confirmation email.
+    action:
+      junk_score_override: 0.7
+    priority: 5
+    enabled: true
